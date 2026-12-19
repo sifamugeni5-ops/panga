@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panga</title>
+<meta name="claude:search" content="Login screen for Panga, a scheduled-payments app for Rwanda. A video area on top shows rent and electricity payments being scheduled, followed by Login and Sign In buttons that open a phone-number sheet, and a short description. Navy and lime palette with smooth, fast, Emil Kowalski-style animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7F4;--fg:#101C2C;--muted:#566272;--card:#FFFFFF;--line:rgba(16,28,44,.14);--navy:#101C2C;--lime:#B8F36A;
+--ease:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A121D;--fg:#F5F7F4;--muted:#98A4B1;--card:#16253A;--line:rgba(245,247,244,.16)}}
+:root[data-theme="dark"]{--bg:#0A121D;--fg:#F5F7F4;--muted:#98A4B1;--card:#16253A;--line:rgba(245,247,244,.16)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{background:var(--bg)}
+body{transition:opacity .3s var(--ease),transform .3s var(--ease),filter .3s var(--ease)}
+body.leaving{opacity:0;transform:scale(.98);filter:blur(6px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.app{min-height:100%;padding:0 0 24px;display:flex;flex-direction:column;gap:20px}
+
+/* entrance: opacity + small rise + blur, staggered, strong ease-out */
+.in{opacity:0;transform:translateY(10px);filter:blur(4px);animation:in .6s var(--ease) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+
+/* video area */
+.stage{position:relative;flex:1 1 auto;min-height:340px;margin-top:calc(-1*env(safe-area-inset-top,0px));border-radius:0 0 32px 32px;background:var(--navy);color:#F5F7F4;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;gap:10px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.brand{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:22px;font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--lime)}
+.row{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(245,247,244,.08);opacity:0;animation:row 7s var(--ease) infinite}
+.row:nth-of-type(2){animation-delay:.6s}.row:nth-of-type(3){animation-delay:1.2s}
+.row b{display:block;font-weight:600;font-size:15px}.row span{font-size:13px;color:#9FB0C3}
+.row em{margin-left:auto;font-style:normal;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.ico{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--navy);display:grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px}
+.tick{width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;opacity:0;transform:scale(.8);animation:tick 7s var(--ease) infinite;animation-delay:inherit}
+.row:nth-of-type(2) .tick{animation-delay:.6s}.row:nth-of-type(3) .tick{animation-delay:1.2s}
+@keyframes row{0%{opacity:0;transform:translateY(18px) scale(.96)}9%,82%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes tick{0%,22%{opacity:0;transform:scale(.8)}30%,82%{opacity:1;transform:none}94%,100%{opacity:0}}
+.bar{height:3px;border-radius:3px;background:rgba(245,247,244,.16);overflow:hidden;margin-top:6px}
+.bar::after{content:"";display:block;height:100%;background:var(--lime);transform-origin:left;transform:scaleX(0);animation:bar 7s linear infinite}
+@keyframes bar{to{transform:scaleX(1)}}
+.row,.bar{width:100%;max-width:390px;margin-inline:auto}
+
+/* actions */
+.actions{display:grid;gap:12px;width:100%;max-width:430px;margin:0 auto;padding:0 20px}
+.btn{height:56px;border-radius:18px;border:1.5px solid transparent;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;transition:transform .16s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.primary{background:var(--lime);color:var(--navy)}
+.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+@media (hover:hover) and (pointer:fine){.primary:hover{box-shadow:0 8px 24px -8px rgba(184,243,106,.7)}.ghost:hover{background:var(--card)}}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.desc{margin:0 auto;padding:0 20px;width:100%;max-width:430px;color:var(--muted);font-size:15px;line-height:1.5}
+.desc strong{color:var(--fg);font-weight:600}
+
+/* bottom sheet */
+.veil{position:fixed;inset:0;background:rgba(5,10,18,.5);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .25s cubic-bezier(.77,0,.175,1),visibility 0s .25s}
+body.open .veil{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
+body.open .sheet{transform:none;visibility:visible;transition:transform .5s var(--drawer)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 18px}
+.sheet h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.sheet p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.field{display:flex;align-items:center;gap:10px;height:56px;border-radius:16px;border:1.5px solid var(--line);padding:0 16px;margin-bottom:12px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.field:focus-within{border-color:var(--fg);box-shadow:0 0 0 4px rgba(184,243,106,.35)}
+.field span{font-weight:600;color:var(--muted)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:600 18px inherit;font-family:inherit;letter-spacing:.02em}
+.sheet .btn{width:100%}
+.sheet .btn[disabled]{opacity:.85;cursor:default}
+
+@media (prefers-reduced-motion:reduce){
+.in{transform:none;filter:none;animation-duration:.01s}
+.sheet,body.open .sheet{transition:opacity .2s;transform:none;opacity:0}body.open .sheet{opacity:1}
+.row,.tick,.bar::after{animation:none;opacity:1;transform:none}.bar::after{transform:scaleX(.6)}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <!-- Video area: full-bleed, no user controls. For a real clip use <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"> with position:absolute; inset:0; object-fit:cover inside this section -->
+  <section class="stage in" id="stage" style="--i:0" aria-label="App preview">
+    <div class="brand"><i></i>Panga</div>
+    <div class="row"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div><div><b>Rent</b><span>Landlord, every 5th</span></div><em>RWF 150,000</em><div class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg></div></div>
+    <div class="row"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><b>Electricity</b><span>Every 12th</span></div><em>RWF 20,000</em><div class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg></div></div>
+    <div class="row"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg></div><div><b>Water</b><span>Every 20th</span></div><em>RWF 8,500</em><div class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg></div></div>
+    <div class="bar"></div>
+  </section>
+
+  <div class="actions">
+    <button class="btn primary in" style="--i:1" data-open="Login">Login</button>
+    <button class="btn ghost in" style="--i:2" data-open="Sign In">Sign In</button>
+  </div>
+  <p class="desc in" style="--i:3"><strong>Pay on time, every time.</strong> Connect your MTN Mobile Money, pick a date, and Panga pays your landlord and bills for you.</p>
+</main>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" aria-hidden="true">
+  <div class="grab"></div>
+  <h2 id="st">Login</h2>
+  <p id="sd">Enter your MTN number to continue.</p>
+  <label class="field"><span>+250</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="78X XXX XXX" maxlength="11"></label>
+  <button class="btn primary" id="go" type="button">Continue</button>
+</div>
+
+<script>
+(function(){
+try{if(localStorage.getItem('panga_user')){location.replace('app.html');return}}catch(e){}
+var b=document.body,
+sheet=document.getElementById('sheet'),ph=document.getElementById('ph'),go=document.getElementById('go'),last=null;
+function open(mode,from){last=from;
+document.getElementById('st').textContent=mode;
+document.getElementById('sd').textContent=mode==='Login'?'Enter your MTN number to continue.':'Create your account with your MTN number.';
+go.disabled=false;go.textContent='Continue';b.classList.add('open');sheet.setAttribute('aria-hidden','false');
+setTimeout(function(){ph.focus({preventScroll:true})},320)}
+function close(){b.classList.remove('open');sheet.setAttribute('aria-hidden','true');ph.blur();if(last)last.focus()}
+document.querySelectorAll('[data-open]').forEach(function(el){el.addEventListener('click',function(){open(el.dataset.open,el)})});
+document.getElementById('veil').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('open'))close()});
+ph.addEventListener('input',function(){var d=ph.value.replace(/\D/g,'').slice(0,9);ph.value=d.replace(/(\d{3})(\d{0,3})(\d{0,3})/,function(_,a,c,e){return [a,c,e].filter(Boolean).join(' ')})});
+go.addEventListener('click',function(){var d=ph.value.replace(/\D/g,'');if(d.length<9){ph.focus();return}go.disabled=true;go.textContent='Signing you in…';try{localStorage.setItem('panga_user',d)}catch(e){}setTimeout(function(){b.classList.add('leaving');setTimeout(function(){location.href='app.html'},320)},650)});
+})();
+</script>
+</body>
+</html>
